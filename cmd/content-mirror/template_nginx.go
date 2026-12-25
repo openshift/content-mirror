@@ -35,10 +35,9 @@ http {
 {{ $repoProxies := .RepoProxies }}
 {{- range .Upstreams }}
   upstream {{ .Name }} {
-    zone {{ .Name }} 64k;
     keepalive 10;
     {{- range .Hosts }}
-    server {{ . }} resolve;
+    server {{ . }};
     {{- end }}
   }
 {{- end }}
